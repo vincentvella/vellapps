@@ -47,22 +47,25 @@ export const APPS: Record<string, AppPrivacy> = {
   podpocket: {
     name: "Podpocket",
     tagline: "Podcast player",
-    lastUpdated: "December 29, 2026",
+    lastUpdated: "December 30, 2026",
     collects: [
-      "Without an account, nothing about what you listen to is sent to me. Your podcasts, queue, listening history, bookmarks and downloads are stored on your device. They may be included in your own device backups, such as iCloud Backup, under Apple's terms.",
+      "Without an account, the podcasts and episodes you listen to are never sent to me. Your podcasts, queue, listening history, bookmarks and downloads are stored on your device. They may be included in your own device backups, such as iCloud Backup, under Apple's terms.",
       "An account is optional and only used to keep your devices the same. If you sign in, I collect your email address and give your account an ID, so your devices can find each other.",
       "While you're signed in, these are stored with your account: the podcasts you follow and their feed addresses, your folders, your queue, which episodes you've played or removed, your place in each episode, your bookmarks and their labels, your playback settings, and a random ID for each device. They're used to keep your devices the same and nothing else.",
       "Some paid podcasts give you a private feed address that works like a password. If you follow one while signed in, that address is stored with your account too.",
       "Downloads, recent searches and notification choices aren't saved to your account.",
+      "Podpocket counts how it's used, so I can see what's worth improving: when it's opened, which screens are visited, and when a podcast is added, subscriptions are imported, an episode is played, finished or downloaded, or a bookmark is saved. It never says which podcast or episode, or what you searched for or typed. These counts carry a random ID made on your device, the app's version, the kind of device and its system version. They aren't connected to your account or email address.",
+      "To stop those counts, turn off Share anonymous usage in Settings. That also erases the random ID from your device.",
       "To check for app updates, Podpocket sends a random ID for that installation. If an update fails to start, it also sends the error. Neither is linked to your account.",
     ],
     thirdParties: [
       "Clerk: signs you in and emails your code. It holds your email address and records of sign-ins, such as the IP address and type of device.",
       "Cloudflare: stores your account's data and passes changes between your devices.",
       "Expo: delivers app updates. It receives the random installation ID, your IP address and any update error.",
+      "PostHog: stores the anonymous usage counts. Your IP address reaches it when a count is sent, but it's set not to keep the address or work out your location from it.",
       "Apple: answers podcast searches and supplies the list of popular shows. It receives what you search for.",
       "The podcasts you follow: episodes, artwork, chapters and transcripts come straight from each podcast's own hosting company. As with any podcast app, it can see your IP address and which episodes you play or download.",
-      "Clerk, Cloudflare and Expo work on my behalf and must protect your data at least as well as this policy does. Podcast hosts and Apple act under their own policies.",
+      "Clerk, Cloudflare, Expo and PostHog work on my behalf and must protect your data at least as well as this policy does. Podcast hosts and Apple act under their own policies.",
     ],
     hasAccountDeletion: true,
     retention: [
