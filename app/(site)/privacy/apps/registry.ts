@@ -4,6 +4,8 @@ export type AppPrivacy = {
   collects?: string[];
   thirdParties?: string[];
   hasAccountDeletion?: boolean;
+  /** How long data is kept and what deletion removes, shown with the deletion instructions. */
+  retention?: string[];
   /** Overrides the shared date when an app's policy was written later. */
   lastUpdated?: string;
 };
@@ -42,14 +44,32 @@ export const APPS: Record<string, AppPrivacy> = {
     ],
     hasAccountDeletion: true,
   },
-  "pod-haven": {
-    name: "Pod Haven",
-    tagline: "Local-first podcast listener",
+  podpocket: {
+    name: "Podpocket",
+    tagline: "Podcast player",
+    lastUpdated: "December 29, 2026",
     collects: [
-      "Nothing on a server. Pod Haven is local-first — your subscriptions, episodes, and play state stay on your device.",
+      "Without an account, nothing about what you listen to is sent to me. Your podcasts, queue, listening history, bookmarks and downloads are stored on your device. They may be included in your own device backups, such as iCloud Backup, under Apple's terms.",
+      "An account is optional and only used to sync your devices. If you sign in, I collect your email address and give your account an ID, so your devices can find each other.",
+      "While you're signed in, these are stored with your account: the podcasts you follow and their feed addresses, your folders, your queue, which episodes you've played or removed, your place in each episode, your bookmarks and their labels, your playback settings, and a random ID for each device. They're used for syncing and nothing else.",
+      "Some paid podcasts give you a private feed address that works like a password. If you follow one while signed in, that address is stored with your account too.",
+      "Downloads, recent searches and notification choices aren't synced.",
+      "To check for app updates, Podpocket sends a random ID for that installation. If an update fails to start, it also sends the error. Neither is linked to your account.",
     ],
-    thirdParties: [],
-    hasAccountDeletion: false,
+    thirdParties: [
+      "Clerk: signs you in and emails your code. It holds your email address and records of sign-ins, such as the IP address and type of device.",
+      "Cloudflare: stores and syncs your account's data.",
+      "Expo: delivers app updates. It receives the random installation ID, your IP address and any update error.",
+      "Apple: answers podcast searches and supplies the list of popular shows. It receives what you search for.",
+      "The podcasts you follow: episodes, artwork, chapters and transcripts come straight from each podcast's own hosting company. As with any podcast app, it can see your IP address and which episodes you play or download.",
+      "Clerk, Cloudflare and Expo work on my behalf and must protect your data at least as well as this policy does. Podcast hosts and Apple act under their own policies.",
+    ],
+    hasAccountDeletion: true,
+    retention: [
+      "Data synced to your account is kept until you delete the account. That includes a record of podcasts you've since stopped following.",
+      "Deleting your account erases it and its synced data right away. Cloudflare can keep recovery copies for up to 30 days after that.",
+      "To stop syncing without deleting anything, sign out in Settings. Your podcasts stay on your device either way, until you choose Delete everything or remove the app.",
+    ],
   },
   equipless: {
     name: "Equipless",

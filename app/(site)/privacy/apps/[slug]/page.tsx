@@ -191,6 +191,13 @@ export default async function AppPrivacyPage({
                 from the address tied to your account and the deletion will be
                 processed manually.
               </p>
+              {app.retention && (
+                <ul className="mt-3 list-disc space-y-2 pl-6">
+                  {app.retention.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
             </section>
           )}
 
