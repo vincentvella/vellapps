@@ -24,7 +24,7 @@ const QUESTIONS: [question: string, answer: string][] = [
   ],
   [
     "My devices don't match",
-    "Check that both are signed in with the same email address, under Sync in Settings. Changes made offline sync the next time that device is online with Podpocket open.",
+    "Check that both are signed in with the same email address, under Account in Settings. Changes made offline reach your other devices the next time that device is online with Podpocket open.",
   ],
   [
     "An episode won't play or a podcast won't refresh",
@@ -32,7 +32,7 @@ const QUESTIONS: [question: string, answer: string][] = [
   ],
   [
     "How do I delete my account?",
-    "Open Settings, find Sync and choose Delete account. This erases your account and everything synced to it. The podcasts on each device stay there.",
+    "Open Settings, find Account and choose Delete account. This erases your account and everything saved to it. The podcasts on each device stay there.",
   ],
 ];
 
