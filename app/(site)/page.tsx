@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { sanityClient } from "@/sanity/lib/client";
-import { urlForImage } from "@/sanity/lib/imageUrl";
-import { HOMEPAGE_QUERY, type HomepageContent } from "./queries";
+import { faqs, process, services, stack, work } from "./content";
+import { TESTIMONIALS_QUERY, type Testimonial } from "./queries";
 import { displayName } from "./testimonials/format";
 import { JsonLd } from "@/app/components/JsonLd";
 
@@ -42,8 +42,8 @@ const positions = [
 ];
 
 export default async function Home() {
-  const { services, work, process, faqs, stack, testimonials } =
-    await sanityClient.fetch<HomepageContent>(HOMEPAGE_QUERY);
+  const testimonials =
+    await sanityClient.fetch<Testimonial[]>(TESTIMONIALS_QUERY);
 
   const websiteLd = {
     "@context": "https://schema.org",
@@ -79,7 +79,7 @@ export default async function Home() {
     ],
     jobTitle: "Software Engineer",
     email: `mailto:${EMAIL}`,
-    knowsAbout: stack.map((t) => t.name),
+    knowsAbout: stack,
     knowsLanguage: "en-US",
     worksFor: { "@id": "https://vellapps.com/#vellapps" },
   };
@@ -130,7 +130,7 @@ export default async function Home() {
         },
       })),
     },
-    knowsAbout: stack.map((t) => t.name),
+    knowsAbout: stack,
   };
 
   const faqLd = {
@@ -166,9 +166,7 @@ export default async function Home() {
       <JsonLd data={websiteLd} />
       <JsonLd data={personLd} />
       <JsonLd data={businessLd} />
-      {faqs.length > 0 && (
-        <JsonLd data={faqLd} />
-      )}
+      <JsonLd data={faqLd} />
       {reviewLds.map((ld, i) => (
         <JsonLd key={`review-${i}`} data={ld} />
       ))}
@@ -258,7 +256,7 @@ export default async function Home() {
           <ul className="grid gap-4 sm:grid-cols-2">
             {services.map((s) => (
               <li
-                key={s._id}
+                key={s.title}
                 className="rounded-xl border border-border bg-bg-card p-6 hover:border-border-strong transition-colors"
               >
                 <h3 className="text-lg font-semibold text-text">{s.title}</h3>
@@ -287,22 +285,9 @@ export default async function Home() {
 
           <ul className="grid gap-5 sm:grid-cols-2">
             {work.map((p, i) => {
-              const dims =
-                p.image?.asset && "metadata" in p.image.asset
-                  ? p.image.asset.metadata?.dimensions
-                  : undefined;
               // Anything narrower than ~landscape is treated as portrait so
               // mobile-app screenshots aren't cropped by object-cover.
-              const isPortrait = dims ? dims.aspectRatio < 1.2 : false;
-              const imageUrl = p.image
-                ? isPortrait
-                  ? urlForImage(p.image).width(800).fit("max").url()
-                  : urlForImage(p.image)
-                      .width(1280)
-                      .height(800)
-                      .fit("crop")
-                      .url()
-                : null;
+              const isPortrait = p.image.width / p.image.height < 1.2;
               const Wrapper = p.href ? "a" : "div";
               const wrapperProps = p.href
                 ? {
@@ -314,14 +299,14 @@ export default async function Home() {
                 : {};
 
               return (
-                <li key={p._id} id={p.slug ? `work-${p.slug}` : undefined}>
+                <li key={p.slug} id={`work-${p.slug}`}>
                   <Wrapper
                     {...wrapperProps}
                     className={`group block h-full rounded-xl border border-border bg-bg-card overflow-hidden transition-colors ${
                       p.href ? "hover:border-brand" : "hover:border-border-strong"
                     }`}
                   >
-                    {imageUrl && isPortrait ? (
+                    {isPortrait ? (
                       <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-gradient-to-br from-bg-card to-bg flex items-center justify-center">
                         <div
                           className="relative h-[88%] aspect-[9/19.5] rounded-[14%/6%] border-[3px] border-border-strong bg-bg shadow-[0_18px_50px_-10px_rgba(0,0,0,0.55)] overflow-hidden group-hover:-translate-y-0.5 transition-transform duration-500"
@@ -332,7 +317,7 @@ export default async function Home() {
                             className="absolute top-[2.5%] left-1/2 -translate-x-1/2 w-[34%] h-[2.5%] rounded-full bg-border-strong z-10"
                           />
                           <Image
-                            src={imageUrl}
+                            src={p.image}
                             alt={p.alt ?? `${p.title} — ${p.tagline}`}
                             fill
                             sizes="(min-width: 640px) 18vw, 36vw"
@@ -341,22 +326,16 @@ export default async function Home() {
                           />
                         </div>
                       </div>
-                    ) : imageUrl ? (
+                    ) : (
                       <div className="relative aspect-[16/10] bg-bg overflow-hidden border-b border-border">
                         <Image
-                          src={imageUrl}
+                          src={p.image}
                           alt={p.alt ?? `${p.title} — ${p.tagline}`}
                           fill
                           sizes="(min-width: 640px) 50vw, 100vw"
                           priority={i < 4}
                           className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
                         />
-                      </div>
-                    ) : (
-                      <div className="relative aspect-[16/10] border-b border-border bg-gradient-to-br from-bg-card to-bg flex items-center justify-center">
-                        <span className="font-mono text-text-faint text-sm">
-                          {p.stack.slice(0, 3).join(" / ")}
-                        </span>
                       </div>
                     )}
                     <div className="p-6">
@@ -533,10 +512,10 @@ export default async function Home() {
             <ul className="flex flex-wrap gap-2">
               {stack.map((tech) => (
                 <li
-                  key={tech._id}
+                  key={tech}
                   className="font-mono text-xs text-text-muted border border-border rounded-md px-2.5 py-1.5 bg-bg-card"
                 >
-                  {tech.name}
+                  {tech}
                 </li>
               ))}
             </ul>
@@ -562,7 +541,7 @@ export default async function Home() {
           <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((step, i) => (
               <li
-                key={step._id}
+                key={step.title}
                 className="rounded-xl border border-border bg-bg-card p-6"
               >
                 <div className="flex items-center gap-3">
@@ -599,7 +578,7 @@ export default async function Home() {
 
           <ul className="border-t border-border">
             {faqs.map((q) => (
-              <li key={q._id}>
+              <li key={q.question}>
                 <details className="group border-b border-border">
                   <summary className="flex items-center justify-between gap-4 cursor-pointer py-5 list-none [&::-webkit-details-marker]:hidden">
                     <span className="font-medium text-text text-base sm:text-lg">
