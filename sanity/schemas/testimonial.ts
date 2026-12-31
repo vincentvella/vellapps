@@ -1,5 +1,6 @@
 import { defineField, defineType } from "sanity";
 
+// Keep contact details out of this type.
 export const testimonial = defineType({
   name: "testimonial",
   title: "Testimonial",
@@ -25,18 +26,6 @@ export const testimonial = defineType({
       validation: (r) => r.required().min(1).max(160),
       description:
         "Required so the testimonial can be tied back to a project for display.",
-    }),
-    defineField({
-      name: "email",
-      title: "Contact email",
-      type: "string",
-      description: "Used to verify the submission if needed. Never displayed publicly.",
-      validation: (r) =>
-        r.custom((value) => {
-          if (!value) return true;
-          const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-          return ok ? true : "Must be a valid email";
-        }),
     }),
     defineField({
       name: "body",
@@ -89,13 +78,6 @@ export const testimonial = defineType({
       type: "datetime",
       readOnly: true,
       hidden: ({ document }) => document?.status !== "approved",
-    }),
-    defineField({
-      name: "sourceIp",
-      title: "Source IP",
-      type: "string",
-      readOnly: true,
-      description: "Captured at submission for audit / spam triage.",
     }),
     defineField({
       name: "relatedWork",
