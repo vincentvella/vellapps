@@ -185,21 +185,6 @@ export function SubmitForm() {
         </Field>
       </div>
 
-      <Field
-        id="email"
-        label="Email"
-        hint="In case I have a follow-up question. Never displayed publicly."
-      >
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          aria-describedby="email-hint"
-          className={inputClasses}
-        />
-      </Field>
-
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-3">
           <label
@@ -291,7 +276,7 @@ export function SubmitForm() {
             </figcaption>
           </figure>
           <p className="text-xs text-text-faint">
-            Your email and full last name are never displayed.
+            Your full last name is never displayed.
           </p>
         </section>
       ) : null}

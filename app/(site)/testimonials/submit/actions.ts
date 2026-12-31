@@ -1,6 +1,5 @@
 "use server";
 
-import { headers } from "next/headers";
 import {
   assertWriteToken,
   sanityWriteClient,
@@ -38,7 +37,6 @@ export async function submitTestimonial(
   const name = str(formData.get("name"));
   const role = str(formData.get("role"));
   const company = str(formData.get("company"));
-  const email = str(formData.get("email"));
   const body = str(formData.get("body"));
   const consent = formData.get("consent") === "on";
 
@@ -63,9 +61,6 @@ export async function submitTestimonial(
       message: "That's longer than the form allows — please trim it down.",
     };
   }
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return { status: "error", message: "That email doesn't look valid." };
-  }
   if (!consent) {
     return {
       status: "error",
@@ -83,25 +78,17 @@ export async function submitTestimonial(
     };
   }
 
-  const headerList = await headers();
-  const sourceIp =
-    headerList.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    headerList.get("x-real-ip") ||
-    undefined;
-
   try {
     await sanityWriteClient.create({
       _type: "testimonial",
       name,
       role: role || undefined,
       company,
-      email: email || undefined,
       body,
       consent,
       status: "pending",
       featured: false,
       submittedAt: new Date().toISOString(),
-      sourceIp,
     });
   } catch (err) {
     console.error("Testimonial submission failed", err);
