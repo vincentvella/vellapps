@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { sanityClient } from "@/sanity/lib/client";
 import { displayName } from "./format";
+import { JsonLd } from "@/app/components/JsonLd";
 
 type ApprovedTestimonial = {
   _id: string;
@@ -75,18 +76,9 @@ export default async function TestimonialsPage() {
 
   return (
     <main id="main" className="relative">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
-      />
+      <JsonLd data={breadcrumbLd} />
       {reviewLds.map((ld, i) => (
-        <script
-          key={i}
-          type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-        />
+        <JsonLd key={i} data={ld} />
       ))}
       <section className="border-b border-border">
         <div className="mx-auto max-w-3xl px-6 pt-10 pb-16 sm:pt-14 sm:pb-20">

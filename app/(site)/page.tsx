@@ -4,6 +4,7 @@ import { sanityClient } from "@/sanity/lib/client";
 import { urlForImage } from "@/sanity/lib/imageUrl";
 import { HOMEPAGE_QUERY, type HomepageContent } from "./queries";
 import { displayName } from "./testimonials/format";
+import { JsonLd } from "@/app/components/JsonLd";
 
 const CALENDLY_URL = "https://calendly.com/vellapps/30min";
 const EMAIL = "vince@vellapps.com";
@@ -162,35 +163,14 @@ export default async function Home() {
 
   return (
     <main id="main" className="relative">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
-      />
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
-      />
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessLd) }}
-      />
+      <JsonLd data={websiteLd} />
+      <JsonLd data={personLd} />
+      <JsonLd data={businessLd} />
       {faqs.length > 0 && (
-        <script
-          type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
-        />
+        <JsonLd data={faqLd} />
       )}
       {reviewLds.map((ld, i) => (
-        <script
-          key={`review-${i}`}
-          type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-        />
+        <JsonLd key={`review-${i}`} data={ld} />
       ))}
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-border">
