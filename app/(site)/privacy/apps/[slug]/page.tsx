@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { APPS, getApp } from "../registry";
+import { JsonLd } from "@/app/components/JsonLd";
 
 const LAST_UPDATED = "May 7, 2026";
 const EMAIL = "vince@vellapps.com";
@@ -54,11 +55,7 @@ export default async function AppPrivacyPage({
 
   return (
     <main id="main" className="relative">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
-      />
+      <JsonLd data={breadcrumbLd} />
       <section className="border-b border-border">
         <div className="mx-auto max-w-3xl px-6 pt-10 pb-16 sm:pt-14 sm:pb-20">
           <header className="flex items-center justify-between">

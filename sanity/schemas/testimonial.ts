@@ -16,6 +16,7 @@ export const testimonial = defineType({
       title: "Role",
       type: "string",
       description: "e.g. Founder, Owner, Marketing Lead",
+      validation: (r) => r.max(120),
     }),
     defineField({
       name: "company",

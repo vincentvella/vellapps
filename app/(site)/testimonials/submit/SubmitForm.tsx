@@ -162,6 +162,7 @@ export function SubmitForm() {
             name="role"
             type="text"
             placeholder="e.g. Founder"
+            maxLength={120}
             autoComplete="organization-title"
             value={role}
             onChange={(e) => setRole(e.target.value)}

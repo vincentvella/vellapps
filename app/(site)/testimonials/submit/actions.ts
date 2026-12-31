@@ -45,6 +45,9 @@ export async function submitTestimonial(
   if (name.length < 2 || name.length > 120) {
     return { status: "error", message: "Please enter your name." };
   }
+  if (role.length > 120) {
+    return { status: "error", message: "Please shorten your role." };
+  }
   if (company.length < 1 || company.length > 160) {
     return { status: "error", message: "Please enter your company." };
   }
