@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/app/components/JsonLd";
 
-const LAST_UPDATED = "May 8, 2026";
+const LAST_UPDATED = "December 31, 2026";
 const EMAIL = "vince@vellapps.com";
 
 export const metadata: Metadata = {
@@ -141,17 +141,8 @@ export default function PrivacyPage() {
             </h2>
             <p>
               If you reach out about a project or hire me, I keep a private
-              record so I can quote, do the work, and invoice. That record
-              lives in a content store hosted by{" "}
-              <a
-                href="https://www.sanity.io"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-brand underline decoration-brand/40 underline-offset-4 hover:decoration-brand"
-              >
-                Sanity
-              </a>{" "}
-              and is only accessible to me. Depending on the stage of our
+              record so I can quote, do the work, and invoice. That record is
+              only accessible to me. Depending on the stage of our
               conversation it may include: your name, contact email or phone,
               what you&apos;re trying to build, anything you&apos;ve mentioned
               about budget, the project scope and status, time logged against
@@ -166,6 +157,20 @@ export default function PrivacyPage() {
               analytics data above. If you&apos;d like a copy of what I have
               about you, or want it deleted (subject to whatever I&apos;m
               required to retain for tax purposes), email me.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl sm:text-2xl font-semibold text-text tracking-tight mb-3">
+              Testimonials
+            </h2>
+            <p>
+              If you send a testimonial, I keep your name, role, company, and
+              what you wrote in an inbox only I can open, hosted on
+              Cloudflare. If I publish it, the site shows your first name, last
+              initial, role, company, and words. Your IP address isn&apos;t
+              saved with it, though Cloudflare may keep it in its logs for a
+              few days. Email me any time to have yours taken down or deleted.
             </p>
           </section>
 
