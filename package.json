@@ -7,17 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sanity:extract": "sanity schema extract --enforce-required-fields --path=./schema.json",
-    "sanity:types": "bun run sanity:extract && sanity typegen generate",
     "submit": "bun --env-file=.env.local run scripts/submit.ts"
   },
   "dependencies": {
-    "@sanity/vision": "^5.24.0",
     "next": "16.4.6",
-    "next-sanity": "^12.4.5",
     "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "sanity": "^5.24.0"
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

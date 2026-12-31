@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { sanityClient } from "@/sanity/lib/client";
 import { faqs, process, services, stack, work } from "./content";
-import { TESTIMONIALS_QUERY, type Testimonial } from "./queries";
-import { displayName } from "./testimonials/format";
+import { getTestimonials } from "./testimonials/inbox";
 import { JsonLd } from "@/app/components/JsonLd";
 
 const CALENDLY_URL = "https://calendly.com/vellapps/30min";
@@ -42,8 +40,7 @@ const positions = [
 ];
 
 export default async function Home() {
-  const testimonials =
-    await sanityClient.fetch<Testimonial[]>(TESTIMONIALS_QUERY);
+  const testimonials = (await getTestimonials()).slice(0, 3);
 
   const websiteLd = {
     "@context": "https://schema.org",
@@ -414,7 +411,7 @@ export default async function Home() {
                   <figcaption className="relative mt-8 pt-6 border-t border-border flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                     <div>
                       <p className="font-semibold text-text">
-                        {displayName(testimonials[0].name)}
+                        {testimonials[0].name}
                       </p>
                       {(testimonials[0].role || testimonials[0].company) && (
                         <p className="mt-0.5 text-sm text-text-muted">
@@ -439,7 +436,7 @@ export default async function Home() {
                 }`}
               >
                 {testimonials.map((t) => (
-                  <li key={t._id}>
+                  <li key={t.id}>
                     <figure className="h-full flex flex-col rounded-xl border border-border bg-bg-card p-6 sm:p-7">
                       <blockquote className="text-text leading-relaxed text-balance">
                         {t.body}
@@ -447,7 +444,7 @@ export default async function Home() {
                       <figcaption className="mt-6 pt-5 border-t border-border flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                         <div>
                           <p className="text-sm font-semibold text-text">
-                            {displayName(t.name)}
+                            {t.name}
                           </p>
                           {(t.role || t.company) && (
                             <p className="mt-0.5 text-xs text-text-muted">

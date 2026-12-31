@@ -4,7 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { useActionState } from "react";
 import { displayName } from "../format";
-import { submitTestimonial, type SubmitState } from "./actions";
+import { INBOX_URL } from "../inbox-url";
+
+type SubmitState =
+  | { status: "idle" }
+  | { status: "success" }
+  | { status: "error"; message: string };
 
 const initialState: SubmitState = { status: "idle" };
 
@@ -61,8 +66,28 @@ function SubmitButton() {
 }
 
 export function SubmitForm() {
-  const [state, formAction] = useActionState(submitTestimonial, initialState);
-  const [renderedAt, setRenderedAt] = useState<number>(0);
+  const renderedAt = useRef(0);
+  const [state, formAction] = useActionState(
+    async (_prev: SubmitState, formData: FormData): Promise<SubmitState> => {
+      formData.set("project", "vellapps");
+      formData.set("elapsed", String(Date.now() - renderedAt.current));
+      try {
+        const response = await fetch(INBOX_URL, {
+          method: "POST",
+          body: formData,
+        });
+        if (response.ok) return { status: "success" };
+        const { error } = await response.json();
+        return { status: "error", message: error };
+      } catch {
+        return {
+          status: "error",
+          message: "Something went wrong on my end. Try again, or email me.",
+        };
+      }
+    },
+    initialState,
+  );
 
   const [name, setName] = useState("");
   const [role, setRole] = useState("");
@@ -71,7 +96,7 @@ export function SubmitForm() {
   const successRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    setRenderedAt(Date.now());
+    renderedAt.current = Date.now();
   }, []);
 
   // When the form succeeds, move keyboard focus to the success message so
@@ -108,7 +133,6 @@ export function SubmitForm() {
 
   return (
     <form action={formAction} className="space-y-5" noValidate={false}>
-      <input type="hidden" name="rendered_at" value={renderedAt} />
       <div
         aria-hidden="true"
         style={{
