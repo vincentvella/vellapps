@@ -171,7 +171,7 @@ export default async function Home() {
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 hero-grid pointer-events-none" aria-hidden />
         <div className="relative mx-auto max-w-6xl px-6 pt-8 pb-24 sm:pt-10 sm:pb-32">
-          <header className="flex items-center justify-between">
+          <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <a href="#" className="flex items-center gap-3" aria-label="Vellapps home">
               <Monogram />
               <span className="font-semibold text-lg tracking-tight text-text">
@@ -180,7 +180,7 @@ export default async function Home() {
             </a>
             <nav
               aria-label="Primary"
-              className="hidden sm:flex items-center gap-7 text-sm text-text-muted"
+              className="flex flex-wrap items-center gap-x-4 sm:gap-7 text-sm text-text-muted max-sm:[&>a]:py-2"
             >
               <a href="#services" className="hover:text-text transition-colors">Services</a>
               <a href="#work" className="hover:text-text transition-colors">Work</a>
@@ -189,18 +189,18 @@ export default async function Home() {
               <a href="/testimonials" className="hover:text-text transition-colors">Testimonials</a>
               <a
                 href={CALENDLY_URL}
-                className="rounded-md border border-border-strong bg-bg-elevated px-3 py-1.5 text-text hover:border-brand hover:text-brand transition-colors"
+                className="hidden sm:block rounded-md border border-border-strong bg-bg-elevated px-3 py-1.5 text-text hover:border-brand hover:text-brand transition-colors"
               >
                 Book a call
               </a>
             </nav>
           </header>
 
-          <div className="mt-16 sm:mt-24 flex flex-col items-center text-center">
+          <div className="mt-10 sm:mt-16 flex flex-col items-center text-center">
             <Wordmark />
           </div>
 
-          <div className="mt-16 sm:mt-20 max-w-3xl mx-auto text-center">
+          <div className="mt-12 max-w-3xl mx-auto text-center">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-brand">
               Hi, I&apos;m Vince
             </p>
