@@ -22,6 +22,22 @@ export const services = [
   },
 ];
 
+// Shown beside the 3D print marked for this site, so it goes when that does.
+export const rackHelp = [
+  {
+    title: "Plan what goes in",
+    body: "Tell me what you have and what you want it to do. We'll work out what fits, what to buy and what you can skip.",
+  },
+  {
+    title: "Fit the rack to your gear",
+    body: "The design is drawn in code, so trays and panels can be resized for your router, switch or mini PC. You get files ready to print.",
+  },
+  {
+    title: "Get it running",
+    body: "Help with the network, backups and whatever you want to host at home, on a call or in writing.",
+  },
+];
+
 export const process = [
   {
     title: "Intro call",

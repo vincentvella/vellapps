@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { faqs, process, services, stack } from "./content";
+import { faqs, process, rackHelp, services, stack } from "./content";
 import { Menu } from "./Menu";
 import { getShowcase, type Work } from "./showcase";
 import { getTestimonials } from "./testimonials/inbox";
 import { JsonLd } from "@/app/components/JsonLd";
+import { ModelViewer } from "@/app/components/ModelViewer";
 
 const CALENDLY_URL = "https://calendly.com/vellapps/30min";
 const EMAIL = "vince@vellapps.com";
@@ -17,6 +18,7 @@ export const revalidate = 60;
 const NAV = [
   ["Services", "#services"],
   ["Work", "#work"],
+  ["Mini racks", "#mini-rack"],
   ["Process", "#process"],
   ["FAQ", "#faq"],
   ["Testimonials", "/testimonials"],
@@ -32,7 +34,9 @@ const year = (date: string) => date.split("/")[1];
 
 export default async function Home() {
   const testimonials = (await getTestimonials()).slice(0, 3);
-  const { jobs, work } = await getShowcase();
+  const { jobs, work: all } = await getShowcase();
+  const work = all.filter(({ model }) => !model);
+  const rack = all.find(({ model }) => model);
 
   const websiteLd = {
     "@context": "https://schema.org",
@@ -239,6 +243,42 @@ export default async function Home() {
           </ul>
         </div>
       </section>
+
+      {/* MINI RACK */}
+      {rack?.model && (
+        <section id="mini-rack" className="scroll-mt-6">
+          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+            <div className="grid items-center gap-x-12 gap-y-10 lg:grid-cols-[1fr_1.25fr]">
+              <div>
+                <h2 className={H2}>{rack.tagline}</h2>
+                <p className="mt-4 text-lg leading-relaxed text-text-muted">{rack.body}</p>
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <a href={CALENDLY_URL} className={PRIMARY}>
+                    Talk about a rack
+                  </a>
+                  <a href={`https://www.vincevella.com/projects/${rack.slug}`} className={LINK}>
+                    How mine is built
+                  </a>
+                </div>
+              </div>
+              <ModelViewer
+                src={rack.model}
+                poster={rack.image.src}
+                title={rack.title}
+                className="h-[24rem] rounded-xl bg-bg-elevated sm:h-[32rem]"
+              />
+            </div>
+            <ul className="mt-14 grid gap-x-10 gap-y-8 md:grid-cols-3">
+              {rackHelp.map(({ body, title }) => (
+                <li key={title} className="border-t-2 border-text pt-5">
+                  <h3 className="font-display text-xl font-semibold">{title}</h3>
+                  <p className="mt-2 leading-relaxed text-text-muted">{body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* TESTIMONIALS */}
       {testimonials.length > 0 && (
