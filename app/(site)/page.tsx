@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { faqs, process, services, stack } from "./content";
-import { getShowcase } from "./showcase";
+import { Menu } from "./Menu";
+import { getShowcase, type Work } from "./showcase";
 import { getTestimonials } from "./testimonials/inbox";
 import { JsonLd } from "@/app/components/JsonLd";
 
@@ -12,6 +13,20 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/vincent-vella";
 const MERCH_URL = "https://www.etsy.com/shop/EscToInterrupt";
 
 export const revalidate = 60;
+
+const NAV = [
+  ["Services", "#services"],
+  ["Work", "#work"],
+  ["Process", "#process"],
+  ["FAQ", "#faq"],
+  ["Testimonials", "/testimonials"],
+];
+
+const BUTTON = "inline-flex h-13 items-center justify-center rounded-lg px-6 text-lg font-semibold transition-colors";
+const PRIMARY = `${BUTTON} bg-text text-bg-card hover:bg-[#1d4044]`;
+const SECONDARY = `${BUTTON} border-2 border-text hover:bg-text hover:text-bg-card`;
+const H2 = "font-display text-4xl leading-[1.05] font-semibold tracking-[-0.02em] text-balance sm:text-5xl";
+const LINK = "font-medium text-brand underline underline-offset-4 hover:decoration-2";
 
 const year = (date: string) => date.split("/")[1];
 
@@ -145,97 +160,65 @@ export default async function Home() {
         <JsonLd key={`review-${i}`} data={ld} />
       ))}
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 hero-grid pointer-events-none" aria-hidden />
-        <div className="relative mx-auto max-w-6xl px-6 pt-8 pb-24 sm:pt-10 sm:pb-32">
-          <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <section className="overflow-hidden bg-brand-bright">
+        <div className="mx-auto max-w-6xl px-6 pt-6">
+          <header className="flex items-center justify-between gap-4">
             <a href="#" className="flex items-center gap-3" aria-label="Vellapps home">
               <Monogram />
-              <span className="font-semibold text-lg tracking-tight text-text">
-                Vellapps
-              </span>
+              <span className="font-display text-xl font-semibold">Vellapps</span>
             </a>
-            <nav
-              aria-label="Primary"
-              className="flex flex-wrap items-center gap-x-4 sm:gap-7 text-sm text-text-muted max-sm:[&>a]:py-2"
-            >
-              <a href="#services" className="hover:text-text transition-colors">Services</a>
-              <a href="#work" className="hover:text-text transition-colors">Work</a>
-              <a href="#process" className="hover:text-text transition-colors">Process</a>
-              <a href="#faq" className="hover:text-text transition-colors">FAQ</a>
-              <a href="/testimonials" className="hover:text-text transition-colors">Testimonials</a>
-              <a
-                href={CALENDLY_URL}
-                className="hidden sm:block rounded-md border border-border-strong bg-bg-elevated px-3 py-1.5 text-text hover:border-brand hover:text-brand transition-colors"
-              >
+            <nav aria-label="Primary" className="hidden items-center gap-7 text-[15px] font-medium md:flex">
+              {NAV.map(([label, href]) => (
+                <a key={href} href={href} className="underline-offset-4 hover:underline">
+                  {label}
+                </a>
+              ))}
+              <a href={CALENDLY_URL} className="rounded-lg border-2 border-text px-4 py-2 transition-colors hover:bg-text hover:text-bg-card">
                 Book a call
               </a>
             </nav>
+            <Menu links={NAV} />
           </header>
 
-          <div className="mt-10 sm:mt-16 flex flex-col items-center text-center">
-            <Wordmark />
-          </div>
-
-          <div className="mt-12 max-w-3xl mx-auto text-center">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-brand">
-              Hi, I&apos;m Vince
-            </p>
-            <h1 className="mt-5 text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.05] text-balance">
-              Apps,{" "}
-              <span className="text-brand">made on the side.</span>
-            </h1>
-            <p className="mt-6 text-lg sm:text-xl text-text-muted leading-relaxed">
-              Vellapps is my side gig. I help a handful of folks build the apps they actually want — websites, mobile apps, or both. Real custom work, written by me, usually in the evenings.
-            </p>
-            <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
-              <a
-                href={CALENDLY_URL}
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-brand px-5 h-12 text-bg font-semibold hover:bg-[color:color-mix(in_oklab,var(--color-brand)_88%,white)] transition-colors"
-              >
-                Grab 30 minutes
-                <span aria-hidden>→</span>
-              </a>
-              <a
-                href={`mailto:${EMAIL}`}
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-border-strong bg-bg-elevated/60 px-5 h-12 text-text font-medium hover:border-brand hover:text-brand transition-colors"
-              >
-                Or just email
-              </a>
+          <div className="grid gap-x-12 gap-y-14 pt-14 lg:min-h-[620px] lg:grid-cols-[1.1fr_1fr] lg:pt-0">
+            <div className="lg:self-center lg:pb-10">
+              <h1 className="font-display text-[3.5rem] leading-[0.95] font-semibold tracking-[-0.03em] sm:text-7xl lg:text-[5.5rem]">
+                Apps, made on the side
+              </h1>
+              <p className="mt-7 max-w-[34rem] text-xl leading-relaxed">
+                I&apos;m Vince. I write software for a living, and in the evenings I build websites and mobile apps for a handful of people who need one.
+              </p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <a href={CALENDLY_URL} className={PRIMARY}>
+                  Grab 30 minutes
+                </a>
+                <a href={`mailto:${EMAIL}`} className={SECONDARY}>
+                  Or just email
+                </a>
+              </div>
             </div>
-            <p className="mt-8 text-sm text-text-faint font-mono">
-              Right now: working on the next version of Caliburr · adding new features to velk
-            </p>
+            <HeroPhones work={work} />
           </div>
         </div>
       </section>
 
       {/* SERVICES */}
-      <section id="services" className="border-b border-border">
-        <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">
-                01 · What I do
-              </p>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">
-                Ways I can help
-              </h2>
-            </div>
-            <p className="text-text-muted max-w-md text-sm sm:text-base text-balance">
+      <section id="services" className="scroll-mt-6">
+        <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-10 px-6 py-20 sm:py-28 lg:grid-cols-[1fr_1.9fr]">
+          <div>
+            <h2 className={H2}>Ways I can help</h2>
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-text-muted">
               Most projects touch a couple of these. Tell me what you&apos;re trying to build and we&apos;ll figure out where to start together.
             </p>
           </div>
-
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="divide-y divide-border border-y border-border">
             {services.map((s) => (
-              <li
-                key={s.title}
-                className="rounded-xl border border-border bg-bg-card p-6 hover:border-border-strong transition-colors"
-              >
-                <h3 className="text-lg font-semibold text-text">{s.title}</h3>
-                <p className="mt-1 text-sm text-text-faint">{s.summary}</p>
-                <p className="mt-4 text-text-muted leading-relaxed">{s.body}</p>
+              <li key={s.title} className="grid gap-x-8 gap-y-2 py-7 sm:grid-cols-[1fr_1.5fr]">
+                <div>
+                  <h3 className="font-display text-xl leading-snug font-semibold">{s.title}</h3>
+                  <p className="mt-1 text-text-muted">{s.summary}</p>
+                </div>
+                <p className="leading-relaxed text-text-muted">{s.body}</p>
               </li>
             ))}
           </ul>
@@ -243,331 +226,130 @@ export default async function Home() {
       </section>
 
       {/* WORK */}
-      <section id="work" className="border-b border-border bg-bg-elevated/40">
-        <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
-          <div className="mb-12">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">
-              02 · Stuff I&apos;ve made
-            </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">
-              A few things I&apos;ve built
-            </h2>
-            <p className="mt-3 text-text-muted max-w-2xl text-balance">
-              A mix of client work and side projects. Most are live; a couple are still in progress. Happy to walk through any of them.
-            </p>
-          </div>
-
-          <ul className="grid gap-5 sm:grid-cols-2">
-            {work.map((p, i) => {
-              // Anything narrower than ~landscape is treated as portrait so
-              // mobile-app screenshots aren't cropped by object-cover.
-              const isPortrait = p.image.width / p.image.height < 1.2;
-              const Wrapper = p.link ? "a" : "div";
-              const wrapperProps = p.link
-                ? {
-                    href: p.link,
-                    target: "_blank",
-                    rel: "noopener noreferrer",
-                    "aria-label": `${p.title} — ${p.tagline} (opens in new tab)`,
-                  }
-                : {};
-
-              return (
-                <li key={p.slug} id={`work-${p.slug}`}>
-                  <Wrapper
-                    {...wrapperProps}
-                    className={`group block h-full rounded-xl border border-border bg-bg-card overflow-hidden transition-colors ${
-                      p.link ? "hover:border-brand" : "hover:border-border-strong"
-                    }`}
-                  >
-                    {isPortrait ? (
-                      <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-gradient-to-br from-bg-card to-bg flex items-center justify-center">
-                        <div
-                          className="relative h-[88%] aspect-[9/19.5] rounded-[14%/6%] border-[3px] border-border-strong bg-bg shadow-[0_18px_50px_-10px_rgba(0,0,0,0.55)] overflow-hidden group-hover:-translate-y-0.5 transition-transform duration-500"
-                          aria-hidden="false"
-                        >
-                          <span
-                            aria-hidden
-                            className="absolute top-[2.5%] left-1/2 -translate-x-1/2 w-[34%] h-[2.5%] rounded-full bg-border-strong z-10"
-                          />
-                          <Image
-                            src={p.image.src}
-                            alt={`${p.title} — ${p.tagline}`}
-                            fill
-                            sizes="(min-width: 640px) 18vw, 36vw"
-                            priority={i < 4}
-                            className="object-cover"
-                          />
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="relative aspect-[16/10] bg-bg overflow-hidden border-b border-border">
-                        <Image
-                          src={p.image.src}
-                          alt={`${p.title} — ${p.tagline}`}
-                          fill
-                          sizes="(min-width: 640px) 50vw, 100vw"
-                          priority={i < 4}
-                          className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                        />
-                      </div>
-                    )}
-                    <div className="p-6">
-                      <div className="flex items-baseline justify-between gap-3">
-                        <h3 className="text-lg font-semibold text-text">
-                          {p.title}
-                        </h3>
-                        {p.link && (
-                          <span
-                            aria-hidden="true"
-                            className="font-mono text-xs text-brand opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity"
-                          >
-                            visit ↗
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-1 text-sm text-text-muted">{p.tagline}</p>
-                      <p className="mt-4 text-sm text-text-muted leading-relaxed">
-                        {p.body}
-                      </p>
-                      <ul className="mt-5 flex flex-wrap gap-1.5">
-                        {p.stack.map((tech) => (
-                          <li
-                            key={tech}
-                            className="font-mono text-[11px] text-text-faint border border-border rounded px-1.5 py-0.5"
-                          >
-                            {tech}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </Wrapper>
-                </li>
-              );
-            })}
+      <section id="work" className="scroll-mt-6 bg-bg-elevated">
+        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+          <h2 className={H2}>A few things I&apos;ve built</h2>
+          <p className="mt-4 mb-12 max-w-2xl text-lg leading-relaxed text-text-muted">
+            A mix of client work and side projects. Most are live, and a couple are still in progress. Right now I&apos;m on the next version of Caliburr and new features for Velk. Happy to walk through any of them.
+          </p>
+          <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+            {work.map((p, i) => (
+              <WorkItem key={p.slug} work={p} leads={i === 0 || (i === work.length - 1 && i % 2 === 1)} />
+            ))}
           </ul>
         </div>
       </section>
 
       {/* TESTIMONIALS */}
       {testimonials.length > 0 && (
-        <section
-          id="testimonials"
-          className="border-b border-border"
-        >
-          <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
-            <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">
-                  03 · In their words
-                </p>
-                <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">
-                  Kind words from folks I&apos;ve built things with
-                </h2>
-              </div>
-              <Link
-                href="/testimonials"
-                className="text-sm text-text-muted hover:text-brand transition-colors"
-              >
-                Read more →
+        <section id="testimonials" className="scroll-mt-6">
+          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+            <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+              <h2 className={`${H2} max-w-2xl`}>Kind words from people I&apos;ve built things with</h2>
+              <Link href="/testimonials" className={LINK}>
+                All testimonials
               </Link>
             </div>
-
-            {testimonials.length === 1 ? (
-              <figure className="mx-auto max-w-2xl">
-                <div className="relative overflow-hidden rounded-2xl border border-border bg-bg-card px-7 py-9 sm:px-12 sm:py-12">
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute top-2 left-3 sm:top-4 sm:left-6 select-none font-serif text-[6rem] sm:text-[8rem] leading-[0.8] text-brand/25"
-                  >
-                    &ldquo;
-                  </span>
-                  <blockquote className="relative text-lg sm:text-xl leading-relaxed text-text">
-                    {testimonials[0].body}
-                  </blockquote>
-                  <figcaption className="relative mt-8 pt-6 border-t border-border flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                    <div>
-                      <p className="font-semibold text-text">
-                        {testimonials[0].name}
-                      </p>
-                      {(testimonials[0].role || testimonials[0].company) && (
-                        <p className="mt-0.5 text-sm text-text-muted">
-                          {[testimonials[0].role, testimonials[0].company]
-                            .filter(Boolean)
-                            .join(", ")}
-                        </p>
+            <ul className={`grid gap-x-10 gap-y-12 ${testimonials.length > 1 ? "md:grid-cols-2" : ""}`}>
+              {testimonials.map((t) => (
+                <li key={t.id}>
+                  <figure className="border-l-4 border-brand-bright pl-6 sm:pl-8">
+                    <blockquote
+                      className={`font-display max-w-4xl text-pretty ${testimonials.length > 1 ? "text-xl leading-relaxed" : "text-2xl leading-snug sm:text-3xl"}`}
+                    >
+                      {t.body}
+                    </blockquote>
+                    <figcaption className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-1">
+                      <span className="font-semibold">{t.name}</span>
+                      {(t.role || t.company) && (
+                        <span className="text-text-muted">
+                          {[t.role, t.company].filter(Boolean).join(", ")}
+                        </span>
                       )}
-                    </div>
-                    {testimonials[0].relatedWork && (
-                      <RelatedWorkLink work={testimonials[0].relatedWork} />
-                    )}
-                  </figcaption>
-                </div>
-              </figure>
-            ) : (
-              <ul
-                className={`grid gap-5 ${
-                  testimonials.length === 2
-                    ? "sm:grid-cols-2"
-                    : "sm:grid-cols-2 lg:grid-cols-3"
-                }`}
-              >
-                {testimonials.map((t) => (
-                  <li key={t.id}>
-                    <figure className="h-full flex flex-col rounded-xl border border-border bg-bg-card p-6 sm:p-7">
-                      <blockquote className="text-text leading-relaxed text-balance">
-                        {t.body}
-                      </blockquote>
-                      <figcaption className="mt-6 pt-5 border-t border-border flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <div>
-                          <p className="text-sm font-semibold text-text">
-                            {t.name}
-                          </p>
-                          {(t.role || t.company) && (
-                            <p className="mt-0.5 text-xs text-text-muted">
-                              {[t.role, t.company].filter(Boolean).join(", ")}
-                            </p>
-                          )}
-                        </div>
-                        {t.relatedWork && (
-                          <RelatedWorkLink work={t.relatedWork} />
-                        )}
-                      </figcaption>
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* EXPERIENCE */}
-      <section id="experience" className="border-b border-border">
-        <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
-          <div className="mb-12">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">
-              04 · Day job
-            </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">
-              Where I&apos;ve worked
-            </h2>
-            <p className="mt-3 text-text-muted max-w-2xl text-balance">
-              Including this here in case you want to know who&apos;s actually building your thing. The short version: I&apos;ve been doing this for about a decade — building things that run on phones, on the web, and the systems behind both.
-            </p>
-          </div>
-
-          <ol className="space-y-1">
-            {jobs.map((p) => (
-              <li
-                key={p.start}
-                className="grid grid-cols-[auto,1fr] sm:grid-cols-[180px,1fr] gap-x-6 gap-y-2 items-baseline border-t border-border py-6"
-              >
-                <span className="font-mono text-xs text-text-faint uppercase tracking-wider">
-                  {year(p.start)} — {p.end ? year(p.end) : "present"}
-                </span>
-                <div>
-                  <h3 className="text-base sm:text-lg font-semibold text-text">
-                    {p.title}{" "}
-                    <span className="text-brand font-normal">@ {p.company}</span>
-                  </h3>
-                  <p className="mt-2 text-sm text-text-muted leading-relaxed">
-                    {p.plain}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          <div className="mt-12">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-text-faint mb-4">
-              Tools I reach for
-            </p>
-            <ul className="flex flex-wrap gap-2">
-              {stack.map((tech) => (
-                <li
-                  key={tech}
-                  className="font-mono text-xs text-text-muted border border-border rounded-md px-2.5 py-1.5 bg-bg-card"
-                >
-                  {tech}
+                      {t.relatedWork && <RelatedWorkLink work={t.relatedWork} />}
+                    </figcaption>
+                  </figure>
                 </li>
               ))}
             </ul>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* PROCESS */}
-      <section id="process" className="border-b border-border bg-bg-elevated/40">
-        <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
-          <div className="mb-12">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">
-              05 · How this goes
-            </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">
-              What working with me looks like
-            </h2>
-            <p className="mt-3 text-text-muted max-w-2xl text-balance">
-              No mystery. No long contracts before I&apos;ve done anything. Here&apos;s what to expect from the first email to long after launch.
-            </p>
-          </div>
-
-          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <section id="process" className="scroll-mt-6 bg-bg-elevated">
+        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+          <h2 className={H2}>What working with me looks like</h2>
+          <p className="mt-4 mb-12 max-w-2xl text-lg leading-relaxed text-text-muted">
+            No mystery, and no long contracts before I&apos;ve done anything. Here&apos;s what to expect from the first email to long after launch.
+          </p>
+          <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((step, i) => (
-              <li
-                key={step.title}
-                className="rounded-xl border border-border bg-bg-card p-6"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="grid place-items-center w-8 h-8 rounded-md bg-brand/15 text-brand font-mono text-sm">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-base font-semibold text-text">
-                    {step.title}
-                  </h3>
-                </div>
-                <p className="mt-4 text-sm text-text-muted leading-relaxed">
-                  {step.body}
-                </p>
+              <li key={step.title} className="border-t-2 border-text pt-5">
+                <h3 className="font-display text-xl font-semibold">
+                  {i + 1}. {step.title}
+                </h3>
+                <p className="mt-3 leading-relaxed text-text-muted">{step.body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section id="faq" className="border-b border-border">
-        <div className="mx-auto max-w-3xl px-6 py-20 sm:py-28">
-          <div className="mb-10">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">
-              06 · Common questions
-            </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">
-              Things people usually ask
-            </h2>
-            <p className="mt-3 text-text-muted text-balance">
-              If yours isn&apos;t here, just email me — I&apos;d rather answer once than have you wonder.
+      {/* EXPERIENCE */}
+      <section id="experience" className="scroll-mt-6">
+        <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-10 px-6 py-20 sm:py-28 lg:grid-cols-[1fr_1.9fr]">
+          <div>
+            <h2 className={H2}>The day job</h2>
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-text-muted">
+              In case you want to know who&apos;s actually building your thing. I&apos;ve been doing this for about a decade: apps on phones, sites on the web, and the systems behind both.
             </p>
           </div>
+          <div>
+            <ol className="divide-y divide-border border-y border-border">
+              {jobs.map((p) => (
+                <li key={p.start} className="grid gap-x-8 gap-y-1 py-6 sm:grid-cols-[8rem_1fr]">
+                  <span className="text-text-muted tabular-nums">
+                    {year(p.start)} to {p.end ? year(p.end) : "now"}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-xl font-semibold">
+                      {p.title}, {p.company}
+                    </h3>
+                    <p className="mt-2 leading-relaxed text-text-muted">{p.plain}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <h3 className="font-display mt-10 text-xl font-semibold">Tools I reach for</h3>
+            <p className="mt-2 leading-relaxed text-text-muted">{stack.join(", ")}</p>
+          </div>
+        </div>
+      </section>
 
+      {/* FAQ */}
+      <section id="faq" className="scroll-mt-6 bg-bg-elevated">
+        <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-10 px-6 py-20 sm:py-28 lg:grid-cols-[1fr_1.9fr]">
+          <div>
+            <h2 className={H2}>Things people usually ask</h2>
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-text-muted">
+              If yours isn&apos;t here, just <a href={`mailto:${EMAIL}`} className={LINK}>email me</a>. I&apos;d rather answer once than have you wonder.
+            </p>
+          </div>
           <ul className="border-t border-border">
             {faqs.map((q) => (
               <li key={q.question}>
                 <details className="group border-b border-border">
-                  <summary className="flex items-center justify-between gap-4 cursor-pointer py-5 list-none [&::-webkit-details-marker]:hidden">
-                    <span className="font-medium text-text text-base sm:text-lg">
-                      {q.question}
-                    </span>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-medium hover:text-brand [&::-webkit-details-marker]:hidden">
+                    {q.question}
                     <span
                       aria-hidden
-                      className="text-brand text-2xl leading-none transition-transform duration-200 group-open:rotate-45"
+                      className="text-2xl leading-none text-brand transition-transform duration-200 group-open:rotate-45"
                     >
                       +
                     </span>
                   </summary>
-                  <p className="pb-5 -mt-1 text-text-muted leading-relaxed">
-                    {q.answer}
-                  </p>
+                  <p className="max-w-prose pb-6 leading-relaxed text-text-muted">{q.answer}</p>
                 </details>
               </li>
             ))}
@@ -576,41 +358,32 @@ export default async function Home() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="relative overflow-hidden">
-        <div className="absolute inset-0 hero-grid pointer-events-none opacity-60" aria-hidden />
-        <div className="relative mx-auto max-w-3xl px-6 py-24 sm:py-32 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">
-            07 · Say hi
-          </p>
-          <h2 className="mt-3 text-3xl sm:text-5xl font-semibold tracking-tight text-balance">
-            Got something to build?
-          </h2>
-          <p className="mt-5 text-lg text-text-muted leading-relaxed text-balance">
-            Thirty minutes, free, no pitch deck. Tell me what you&apos;re trying to make and I&apos;ll tell you honestly whether I&apos;m the right person to help.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href={CALENDLY_URL}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-brand px-6 h-12 text-bg font-semibold hover:bg-[color:color-mix(in_oklab,var(--color-brand)_88%,white)] transition-colors"
-            >
+      <section id="contact" className="bg-brand-bright">
+        <div className="mx-auto grid max-w-6xl items-end gap-x-12 gap-y-9 px-6 py-20 sm:py-28 lg:grid-cols-[1.6fr_auto]">
+          <div>
+            <h2 className="font-display text-5xl leading-none font-semibold tracking-[-0.03em] sm:text-7xl">
+              Got something to build?
+            </h2>
+            <p className="mt-6 max-w-2xl text-xl leading-relaxed">
+              Thirty minutes, free, no pitch deck. Tell me what you&apos;re trying to make and I&apos;ll tell you honestly whether I&apos;m the right person to help.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <a href={CALENDLY_URL} className={PRIMARY}>
               Grab 30 minutes
-              <span aria-hidden>→</span>
             </a>
-            <a
-              href={`mailto:${EMAIL}`}
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-border-strong bg-bg-elevated/60 px-6 h-12 text-text font-medium hover:border-brand hover:text-brand transition-colors"
-            >
+            <a href={`mailto:${EMAIL}`} className={SECONDARY}>
               Or just email
             </a>
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-border">
-        <div className="mx-auto max-w-5xl px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <footer>
+        <div className="mx-auto max-w-6xl px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
           <div className="flex items-center gap-3">
             <Monogram />
-            <p className="font-mono text-text-faint">
+            <p className="text-text-muted">
               © {new Date().getFullYear()} Vellapps LLC
             </p>
           </div>
@@ -692,14 +465,14 @@ function RelatedWorkLink({
   const isExternal = Boolean(work.link);
   const href = work.link ?? `#work-${work.slug}`;
   return (
-    <p className={`text-xs font-mono text-text-faint ${className ?? ""}`}>
+    <p className={`text-text-muted ${className ?? ""}`}>
       About:{" "}
       <a
         href={href}
         {...(isExternal
           ? { target: "_blank", rel: "noopener noreferrer" }
           : {})}
-        className="text-brand hover:underline"
+        className={LINK}
       >
         {work.title}
         {isExternal ? <span className="sr-only"> (opens in new tab)</span> : null}
@@ -712,67 +485,103 @@ function Monogram() {
   return (
     <span
       aria-hidden
-      className="grid place-items-center w-9 h-9 rounded-lg bg-brand text-bg font-extrabold text-xl shadow-[0_4px_18px_rgba(0,173,181,0.35)]"
+      className="font-display grid size-9 place-items-center rounded-[26%] bg-text text-xl font-bold text-brand-bright"
     >
       V
     </span>
   );
 }
 
-const TILE_ROWS: ReadonlyArray<ReadonlyArray<{ char: string; rotate: number }>> = [
-  [
-    { char: "V", rotate: -1.5 },
-    { char: "E", rotate: 1 },
-    { char: "L", rotate: -0.5 },
-    { char: "L", rotate: 2 },
-  ],
-  [
-    { char: "A", rotate: -1 },
-    { char: "P", rotate: 1.5 },
-    { char: "P", rotate: -2 },
-    { char: "S", rotate: 0.5 },
-  ],
-];
-
-function Wordmark() {
-  let i = 0;
+/** The name as app icons, on the home screen of the phone at the back. */
+function HomeScreen() {
   return (
-    <div
-      className="wordmark flex flex-col gap-2 sm:gap-3"
-      role="img"
-      aria-label="Vellapps"
-    >
-      {TILE_ROWS.map((row, r) => (
-        <div key={r} className="flex gap-2 sm:gap-3 justify-center">
-          {row.map((t, c) => {
-            const enterDelay = i * 0.05;
-            i++;
-            return (
-              <span
-                key={`${r}-${c}`}
-                className="wordmark-enter"
-                style={
-                  { "--enter-delay": `${enterDelay}s` } as React.CSSProperties
-                }
-              >
-                <span
-                  aria-hidden
-                  className="wordmark-tile inline-flex items-center justify-center w-[15vw] h-[15vw] max-w-[120px] max-h-[120px] min-w-[56px] min-h-[56px] rounded-[18%] text-bg font-black select-none cursor-default"
-                  style={
-                    {
-                      "--tile-rotate": `${t.rotate}deg`,
-                      fontSize: "clamp(28px, 8vw, 64px)",
-                      letterSpacing: "-0.02em",
-                    } as React.CSSProperties
-                  }
-                >
-                  {t.char}
-                </span>
-              </span>
-            );
-          })}
-        </div>
+    <div role="img" aria-label="Vellapps, spelled out in app icons" className="grid h-full grid-cols-4 content-start gap-x-[6%] gap-y-3 bg-[#0c3336] px-[8%] pt-[22%]">
+      {[..."VELLAPPS"].map((letter, i) => (
+        <span
+          key={i}
+          aria-hidden
+          className="tile font-display grid aspect-square place-items-center rounded-[26%] bg-brand-bright text-2xl font-bold text-text sm:text-3xl"
+          style={{ "--i": i } as React.CSSProperties}
+        >
+          {letter}
+        </span>
       ))}
     </div>
+  );
+}
+
+function Phone({ className, children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <div className={`aspect-[9/19.5] overflow-hidden rounded-[2.6rem] border-[7px] border-text bg-text ${className ?? ""}`}>
+      {children}
+    </div>
+  );
+}
+
+const isPortrait = ({ image }: Work) => image.width / image.height < 1.2;
+
+/** Two phones rising from the bottom of the hero: the name as a home screen, and a real app. */
+function HeroPhones({ work }: { work: Work[] }) {
+  const app = work.findLast(isPortrait);
+  return (
+    <div className="relative mx-auto h-[380px] w-full max-w-[460px] sm:h-[460px] lg:h-auto lg:self-stretch">
+      <Phone className="absolute top-0 left-0 w-[56%] lg:top-10">
+        <HomeScreen />
+      </Phone>
+      {app && (
+        <Phone className="absolute top-28 right-0 w-[56%] lg:top-52">
+          <Image
+            src={app.image.src}
+            alt={`${app.title}, an app I built`}
+            fill
+            sizes="(min-width: 1024px) 270px, 56vw"
+            priority
+            className="object-cover object-top"
+          />
+        </Phone>
+      )}
+    </div>
+  );
+}
+
+function WorkItem({ work, leads }: { work: Work; leads: boolean }) {
+  const { body, image, link, slug, stack: tech, tagline, title } = work;
+  return (
+    <li id={`work-${slug}`} className={leads ? "md:col-span-2" : undefined}>
+      <article className={leads ? "grid items-center gap-x-10 gap-y-6 lg:grid-cols-[1.7fr_1fr]" : undefined}>
+        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#0c3336]">
+          {isPortrait(work) ? (
+            <div className="absolute top-[10%] left-1/2 w-[38%] -translate-x-1/2">
+              <Phone className="relative w-full !rounded-[1.6rem] !border-[5px]">
+                <Image src={image.src} alt={`${title} on a phone`} fill sizes="(min-width: 768px) 210px, 36vw" className="object-cover object-top" />
+              </Phone>
+            </div>
+          ) : (
+            <Image
+              src={image.src}
+              alt={`Screenshot of ${title}`}
+              fill
+              sizes={leads ? "(min-width: 1024px) 690px, 100vw" : "(min-width: 768px) 540px, 100vw"}
+              className="object-cover object-top"
+            />
+          )}
+        </div>
+        <div className={leads ? undefined : "mt-5"}>
+          <h3 className={`font-display font-semibold ${leads ? "text-3xl" : "text-2xl"}`}>
+            {link ? (
+              <a href={link} target="_blank" rel="noopener noreferrer" className="underline decoration-brand-bright decoration-2 underline-offset-4 hover:text-brand">
+                {title}
+                <span className="sr-only"> (opens in new tab)</span>
+              </a>
+            ) : (
+              title
+            )}
+          </h3>
+          <p className="mt-1 text-lg">{tagline}</p>
+          <p className="mt-3 max-w-prose leading-relaxed text-text-muted">{body}</p>
+          <p className="mt-3 text-sm text-text-faint">{tech.join(", ")}</p>
+        </div>
+      </article>
+    </li>
   );
 }

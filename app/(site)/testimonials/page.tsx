@@ -73,7 +73,7 @@ export default async function TestimonialsPage() {
             >
               <span
                 aria-hidden
-                className="grid place-items-center w-9 h-9 rounded-lg bg-brand text-bg font-extrabold text-xl shadow-[0_4px_18px_rgba(0,173,181,0.35)]"
+                className="font-display grid size-9 place-items-center rounded-[26%] bg-text text-xl font-bold text-brand-bright"
               >
                 V
               </span>
@@ -90,7 +90,7 @@ export default async function TestimonialsPage() {
           </header>
 
           <div className="mt-16 sm:mt-20">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-brand">
+            <p className="font-medium text-brand">
               In their words
             </p>
             <h1 className="mt-4 text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.05]">
@@ -139,7 +139,7 @@ export default async function TestimonialsPage() {
                         )}
                       </div>
                       {t.relatedWork && (
-                        <p className="text-xs font-mono text-text-faint">
+                        <p className="text-xs text-text-faint">
                           About:{" "}
                           {t.relatedWork.link ? (
                             <a
@@ -175,7 +175,7 @@ export default async function TestimonialsPage() {
 
       <footer className="border-t border-border">
         <div className="mx-auto max-w-3xl px-6 py-10 flex items-center justify-between text-sm">
-          <p className="font-mono text-text-faint">
+          <p className="text-text-faint">
             © {new Date().getFullYear()} Vellapps LLC
           </p>
           <Link

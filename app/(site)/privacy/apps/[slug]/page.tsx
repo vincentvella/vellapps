@@ -66,7 +66,7 @@ export default async function AppPrivacyPage({
             >
               <span
                 aria-hidden
-                className="grid place-items-center w-9 h-9 rounded-lg bg-brand text-bg font-extrabold text-xl shadow-[0_4px_18px_rgba(0,173,181,0.35)]"
+                className="font-display grid size-9 place-items-center rounded-[26%] bg-text text-xl font-bold text-brand-bright"
               >
                 V
               </span>
@@ -83,13 +83,13 @@ export default async function AppPrivacyPage({
           </header>
 
           <div className="mt-16 sm:mt-20">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-brand">
+            <p className="font-medium text-brand">
               {app.tagline ?? "App"}
             </p>
             <h1 className="mt-4 text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.05]">
               {app.name} privacy
             </h1>
-            <p className="mt-4 text-sm text-text-faint font-mono">
+            <p className="mt-4 text-sm text-text-faint">
               Last updated: {app.lastUpdated ?? LAST_UPDATED}
             </p>
           </div>
@@ -229,7 +229,7 @@ export default async function AppPrivacyPage({
           </section>
 
           {!isRegistered && (
-            <p className="text-xs text-text-faint font-mono pt-6 border-t border-border">
+            <p className="text-xs text-text-faint pt-6 border-t border-border">
               This is a generic stub policy. As {app.name} grows, this page
               will be updated to reflect what the app actually does.
             </p>
@@ -239,7 +239,7 @@ export default async function AppPrivacyPage({
 
       <footer className="border-t border-border">
         <div className="mx-auto max-w-3xl px-6 py-10 flex items-center justify-between text-sm">
-          <p className="font-mono text-text-faint">
+          <p className="text-text-faint">
             © {new Date().getFullYear()} {PUBLISHER}
           </p>
           <Link

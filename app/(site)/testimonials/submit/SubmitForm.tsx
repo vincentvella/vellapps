@@ -40,7 +40,7 @@ function BodyCounter({ length }: { length: number }) {
       : `${length} of ${BODY_MAX} characters used`;
 
   return (
-    <span className={`text-xs font-mono tabular-nums ${tone}`}>
+    <span className={`text-xs tabular-nums ${tone}`}>
       <span aria-hidden="true">
         {!belowMin ? "✓ " : ""}
         {visibleLabel}
@@ -58,7 +58,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex items-center justify-center rounded-lg bg-brand px-5 py-3 text-bg font-semibold shadow-[0_4px_18px_rgba(0,173,181,0.35)] hover:brightness-110 transition disabled:opacity-60 disabled:cursor-not-allowed"
+      className="inline-flex items-center justify-center rounded-lg bg-brand px-5 py-3 text-bg font-semibold hover:brightness-110 transition disabled:opacity-60 disabled:cursor-not-allowed"
     >
       {pending ? "Sending…" : "Submit testimonial"}
     </button>
@@ -268,7 +268,7 @@ export function SubmitForm() {
         >
           <h2
             id="preview-heading"
-            className="font-mono text-xs uppercase tracking-[0.22em] text-text-faint"
+            className="font-medium text-text-faint"
           >
             Public preview
           </h2>
