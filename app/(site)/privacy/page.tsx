@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/app/components/JsonLd";
 
-const LAST_UPDATED = "December 31, 2026";
+const LAST_UPDATED = "January 1, 2027";
 const EMAIL = "vince@vellapps.com";
 
 export const metadata: Metadata = {
@@ -87,27 +87,27 @@ export default function PrivacyPage() {
               Analytics
             </h2>
             <p>
-              When this site is instrumented with analytics, it&apos;s a
-              self-hosted instance of{" "}
+              This site counts page views and errors with{" "}
               <a
-                href="https://umami.is"
+                href="https://posthog.com/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-brand underline decoration-brand/40 underline-offset-4 hover:decoration-brand"
               >
-                Umami
-              </a>{" "}
-              that I run on infrastructure I own. Umami records the page URL,
-              the referring URL, your country (derived from IP, then
-              discarded), browser, and device type. It does not set cookies,
-              does not fingerprint you, and does not share data with any third
-              party.
+                PostHog
+              </a>
+              , which stores them for me. It gets the page&apos;s address, the
+              site that sent you, and your browser, system and screen size.
+              Your IP address reaches PostHog when a page is counted, but
+              I&apos;ve set it not to keep the address or work out your
+              location from it. It sets no cookies, stores nothing in your
+              browser, and skips browsers that ask not to be tracked.
             </p>
             <p className="mt-4">
               The site also reports anonymous Core Web Vitals (page-load and
-              interaction timings — LCP, CLS, INP, FCP, TTFB) to the same
-              Umami instance as custom events so I can keep the site fast. No
-              personal data is attached to those events.
+              interaction timings — LCP, CLS, INP, FCP, TTFB) to PostHog so I
+              can keep the site fast. No personal data is attached to those
+              events.
             </p>
           </section>
 
