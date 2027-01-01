@@ -10,7 +10,7 @@
     "submit": "bun --env-file=.env.local run scripts/submit.ts"
   },
   "dependencies": {
-    "next": "16.4.6",
+    "next": "16.5.3",
     "posthog-js": "^1.468.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -23,7 +23,7 @@
     "@types/react-dom": "^19",
     "@types/three": "^0.188.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   },
