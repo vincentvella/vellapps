@@ -9,6 +9,8 @@ type Published = {
     slug: string;
     title: string;
     link?: string;
+    /** A 3D model (.glb). Work with one is a 3D print. */
+    model?: string;
     /** One on the board, or an older one as a path on vincevella.com. */
     image: { src: string; width: number; height: number };
     stack: string[];
