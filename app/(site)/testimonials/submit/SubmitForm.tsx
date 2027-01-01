@@ -311,7 +311,7 @@ export function SubmitForm() {
 }
 
 const inputClasses =
-  "block w-full rounded-lg border border-border bg-bg px-4 py-3 text-text placeholder:text-text-faint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:border-brand";
+  "block w-full rounded-lg border border-text-faint bg-bg px-4 py-3 text-text placeholder:text-text-faint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:border-brand";
 
 function Field({
   id,
