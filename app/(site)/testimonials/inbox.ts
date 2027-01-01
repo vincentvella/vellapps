@@ -1,4 +1,4 @@
-import { work } from "../content";
+import { getShowcase, type Work } from "../showcase";
 import { INBOX_URL } from "./inbox-url";
 
 type Published = {
@@ -13,7 +13,7 @@ type Published = {
 };
 
 export type Testimonial = Published & {
-  relatedWork?: (typeof work)[number];
+  relatedWork?: Work;
 };
 
 /** Published testimonials, newest first. Throws if the inbox doesn't answer, so a page keeps its last good copy. */
@@ -25,6 +25,7 @@ export async function getTestimonials(): Promise<Testimonial[]> {
     throw new Error(`Testimonial inbox answered ${response.status}`);
   }
   const published: Published[] = await response.json();
+  const { work } = await getShowcase();
   return published.map((t) => ({
     ...t,
     relatedWork: work.find(({ slug }) => slug === t.work),

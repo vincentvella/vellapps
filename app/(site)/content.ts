@@ -1,12 +1,4 @@
-// Everything the homepage says apart from its fixed headings. Edit it here; the page follows.
-import type { StaticImageData } from "next/image";
-import caliburr from "./work/caliburr.png";
-import northeastBridal from "./work/northeast-bridal.png";
-import podHaven from "./work/pod-haven.jpg";
-import togglez from "./work/togglez.png";
-import velk from "./work/velk.png";
-import vincevella from "./work/vincevella.png";
-
+// What the homepage says apart from its fixed headings, its testimonials, and its work and jobs (see showcase.ts).
 export const services = [
   {
     title: "Build something new",
@@ -27,72 +19,6 @@ export const services = [
     title: "The small stuff that's been waiting",
     summary: "Quick updates the big firms won't touch.",
     body: "A Google listing that's been stuck in your agency's queue for months. A form that stopped working. A page that needs new photos and copy. Small things that have been sitting too long — I just take care of them.",
-  },
-];
-
-type Work = {
-  slug: string;
-  title: string;
-  tagline: string;
-  href?: string;
-  body: string;
-  stack: string[];
-  image: StaticImageData;
-  alt?: string;
-};
-
-export const work: Work[] = [
-  {
-    slug: "northeast-bridal",
-    title: "Northeast Bridal",
-    tagline: "Custom site for a traveling bridal hair team",
-    href: "https://nebridal.com",
-    body: "A full rebuild of nebridal.com — taking them off a slow WordPress + page-builder setup onto a fast static Next.js site on Vercel. Inline Calendly booking, accessible portfolio gallery with lightbox, rotating testimonials, and a blog. Old WordPress URLs redirect cleanly so existing links keep working.",
-    stack: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Vercel"],
-    image: northeastBridal,
-  },
-  {
-    slug: "vincevella",
-    title: "vincevella.com",
-    tagline: "Personal site, blog, and CV",
-    href: "https://vincevella.com",
-    body: "My own site — portfolio, writing, and a CV page driven by Outstatic so I can update my résumé without touching code. Cookieless analytics via a self-hosted Umami instance proxied as first-party traffic; JSON-LD on people and posts so search engines understand the structure.",
-    stack: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Outstatic", "Umami"],
-    image: vincevella,
-  },
-  {
-    slug: "caliburr",
-    title: "Caliburr",
-    tagline: "An app for dialing in your coffee",
-    href: "https://caliburr.coffee",
-    body: "Helps espresso drinkers find the right grind setting for their gear. Anyone can add a grinder or machine, but it stays editable until five other people confirm the details — then it locks in as the canonical reference. The app then averages everyone's recipes so getting started on a new setup feels like guidance from a friend, not guesswork. Same app on iPhone, Android, and the web.",
-    stack: ["Expo", "React Native", "Supabase", "Postgres", "RevenueCat", "TypeScript"],
-    image: caliburr,
-  },
-  {
-    slug: "velk",
-    title: "Velk",
-    tagline: "Talk to AI from your terminal",
-    href: "https://github.com/vincentvella/velk",
-    body: "A small command-line tool for chatting with AI models (Claude, GPT) directly from the terminal. Works with the same plugin tools that Claude Code uses, so it's actually useful for real work, not just chat. Installs in one line.",
-    stack: ["Zig", "Anthropic API", "OpenAI API", "MCP"],
-    image: velk,
-  },
-  {
-    slug: "togglez",
-    title: "Togglez",
-    tagline: "Turn software features on and off safely",
-    body: "A self-hosted way for software teams to switch features on and off without having to redeploy — useful for testing new things with a small group of users before everyone gets them. Most teams pay a vendor for this; Togglez is the free alternative if you'd rather keep your data on your own servers.",
-    stack: ["Go", "Postgres", "Keycloak", "Docker"],
-    image: togglez,
-  },
-  {
-    slug: "pod-haven",
-    title: "Podpocket",
-    tagline: "A local-first podcast listener",
-    body: "A minimal podcast listener that doesn't make you sign up or care about anyone else's recommendations. Subscribe, listen, resume. Your library lives on your device. If you have more than one, sign in and your podcasts, queue, and place in each episode stay the same on all of them. iPhone and Android from a single codebase.",
-    stack: ["Expo", "React Native", "SQLite", "Drizzle", "TypeScript"],
-    image: podHaven,
   },
 ];
 

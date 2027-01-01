@@ -141,9 +141,9 @@ export default async function TestimonialsPage() {
                       {t.relatedWork && (
                         <p className="text-xs font-mono text-text-faint">
                           About:{" "}
-                          {t.relatedWork.href ? (
+                          {t.relatedWork.link ? (
                             <a
-                              href={t.relatedWork.href}
+                              href={t.relatedWork.link}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="text-brand hover:underline"

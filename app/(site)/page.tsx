@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { faqs, process, services, stack, work } from "./content";
+import { faqs, process, services, stack } from "./content";
+import { getShowcase } from "./showcase";
 import { getTestimonials } from "./testimonials/inbox";
 import { JsonLd } from "@/app/components/JsonLd";
 
@@ -12,35 +13,11 @@ const MERCH_URL = "https://www.etsy.com/shop/EscToInterrupt";
 
 export const revalidate = 60;
 
-const positions = [
-  {
-    role: "Lead Software Engineer",
-    company: "Capital One",
-    period: "2024 — present",
-    note: "On the Shopping team — building tools that help millions of people find better deals.",
-  },
-  {
-    role: "Senior Software Engineer",
-    company: "Gopuff",
-    period: "2020 — 2024",
-    note: "Helped lead the rebuild of their main shopping app so one shared codebase could power their iPhone app, Android app, and website at once. Led a team of six engineers. Re-architected how the app talks to its data so it could keep up with growth — services handling tens of millions of requests every day.",
-  },
-  {
-    role: "Software Engineer",
-    company: "Holman",
-    period: "2018 — 2020",
-    note: "Built systems that watched a fleet of vehicles in real time and sent the right alerts (push, email, text) to the right people. Led a small team shipping the same app across iPhone, Android, and the web from one codebase.",
-  },
-  {
-    role: "Software Developer",
-    company: "Holman",
-    period: "2016 — 2018",
-    note: "A live dashboard tracking thousands of vehicles on a Google Map, updated every second.",
-  },
-];
+const year = (date: string) => date.split("/")[1];
 
 export default async function Home() {
   const testimonials = (await getTestimonials()).slice(0, 3);
+  const { jobs, work } = await getShowcase();
 
   const websiteLd = {
     "@context": "https://schema.org",
@@ -285,10 +262,10 @@ export default async function Home() {
               // Anything narrower than ~landscape is treated as portrait so
               // mobile-app screenshots aren't cropped by object-cover.
               const isPortrait = p.image.width / p.image.height < 1.2;
-              const Wrapper = p.href ? "a" : "div";
-              const wrapperProps = p.href
+              const Wrapper = p.link ? "a" : "div";
+              const wrapperProps = p.link
                 ? {
-                    href: p.href,
+                    href: p.link,
                     target: "_blank",
                     rel: "noopener noreferrer",
                     "aria-label": `${p.title} — ${p.tagline} (opens in new tab)`,
@@ -300,7 +277,7 @@ export default async function Home() {
                   <Wrapper
                     {...wrapperProps}
                     className={`group block h-full rounded-xl border border-border bg-bg-card overflow-hidden transition-colors ${
-                      p.href ? "hover:border-brand" : "hover:border-border-strong"
+                      p.link ? "hover:border-brand" : "hover:border-border-strong"
                     }`}
                   >
                     {isPortrait ? (
@@ -314,8 +291,8 @@ export default async function Home() {
                             className="absolute top-[2.5%] left-1/2 -translate-x-1/2 w-[34%] h-[2.5%] rounded-full bg-border-strong z-10"
                           />
                           <Image
-                            src={p.image}
-                            alt={p.alt ?? `${p.title} — ${p.tagline}`}
+                            src={p.image.src}
+                            alt={`${p.title} — ${p.tagline}`}
                             fill
                             sizes="(min-width: 640px) 18vw, 36vw"
                             priority={i < 4}
@@ -326,8 +303,8 @@ export default async function Home() {
                     ) : (
                       <div className="relative aspect-[16/10] bg-bg overflow-hidden border-b border-border">
                         <Image
-                          src={p.image}
-                          alt={p.alt ?? `${p.title} — ${p.tagline}`}
+                          src={p.image.src}
+                          alt={`${p.title} — ${p.tagline}`}
                           fill
                           sizes="(min-width: 640px) 50vw, 100vw"
                           priority={i < 4}
@@ -340,7 +317,7 @@ export default async function Home() {
                         <h3 className="text-lg font-semibold text-text">
                           {p.title}
                         </h3>
-                        {p.href && (
+                        {p.link && (
                           <span
                             aria-hidden="true"
                             className="font-mono text-xs text-brand opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity"
@@ -481,21 +458,21 @@ export default async function Home() {
           </div>
 
           <ol className="space-y-1">
-            {positions.map((p, i) => (
+            {jobs.map((p) => (
               <li
-                key={`${p.company}-${i}`}
+                key={p.start}
                 className="grid grid-cols-[auto,1fr] sm:grid-cols-[180px,1fr] gap-x-6 gap-y-2 items-baseline border-t border-border py-6"
               >
                 <span className="font-mono text-xs text-text-faint uppercase tracking-wider">
-                  {p.period}
+                  {year(p.start)} — {p.end ? year(p.end) : "present"}
                 </span>
                 <div>
                   <h3 className="text-base sm:text-lg font-semibold text-text">
-                    {p.role}{" "}
+                    {p.title}{" "}
                     <span className="text-brand font-normal">@ {p.company}</span>
                   </h3>
                   <p className="mt-2 text-sm text-text-muted leading-relaxed">
-                    {p.note}
+                    {p.plain}
                   </p>
                 </div>
               </li>
@@ -709,11 +686,11 @@ function RelatedWorkLink({
   work,
   className,
 }: {
-  work: { title: string; href?: string; slug: string };
+  work: { title: string; link?: string; slug: string };
   className?: string;
 }) {
-  const isExternal = Boolean(work.href);
-  const href = work.href ?? `#work-${work.slug}`;
+  const isExternal = Boolean(work.link);
+  const href = work.link ?? `#work-${work.slug}`;
   return (
     <p className={`text-xs font-mono text-text-faint ${className ?? ""}`}>
       About:{" "}
