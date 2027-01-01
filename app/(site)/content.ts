@@ -88,9 +88,9 @@ export const work: Work[] = [
   },
   {
     slug: "pod-haven",
-    title: "Pod Haven",
+    title: "Podpocket",
     tagline: "A local-first podcast listener",
-    body: "A minimal podcast listener that doesn't ask you to make an account or care about anyone else's recommendations. Subscribe, listen, resume. Feeds, episodes, and play state all live on your device — nothing syncs to a server, nothing gets sold. iPhone and Android from a single codebase.",
+    body: "A minimal podcast listener that doesn't make you sign up or care about anyone else's recommendations. Subscribe, listen, resume. Your library lives on your device. If you have more than one, sign in and your podcasts, queue, and place in each episode stay the same on all of them. iPhone and Android from a single codebase.",
     stack: ["Expo", "React Native", "SQLite", "Drizzle", "TypeScript"],
     image: podHaven,
   },
