@@ -1,4 +1,4 @@
-// Work and jobs, kept in the board repo's showcase/ and shared with vincevella.com.
+// Work and jobs, edited in the board's Showcase tab and shared with vincevella.com.
 
 /** Set SHOWCASE_URL to try the site against another copy of the list. */
 const SHOWCASE_URL =
@@ -9,7 +9,7 @@ type Published = {
     slug: string;
     title: string;
     link?: string;
-    /** A screenshot on vincevella.com. */
+    /** One on the board, or an older one as a path on vincevella.com. */
     image: { src: string; width: number; height: number };
     stack: string[];
     /** Left out for work this site doesn't show. */
@@ -43,7 +43,7 @@ export async function getShowcase() {
               ...vellapps,
               image: {
                 ...image,
-                src: `https://www.vincevella.com${image.src}`,
+                src: new URL(image.src, "https://www.vincevella.com").href,
               },
             },
           ]
